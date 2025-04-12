@@ -73,7 +73,7 @@ export const Menu = (props) => {
                     <button className="startgame" type="submit">
                         Start Game
                     </button>
-                    <button className="startgame back" onClick={() => setGameMode(0)}>
+                    <button className="startgame back" onClick={() => props.setGameMode(0)}>
                         Back
                     </button>
                 </form>
@@ -109,7 +109,7 @@ export const Menu = (props) => {
                     <button className="startgame" type="submit">
                         Start Game
                     </button>
-                    <button className="startgame back" onClick={() => setGameMode(0)}>
+                    <button className="startgame back" onClick={() => props.setGameMode(0)}>
                         Back
                     </button>
                     <span className={invalidNames ? "invalidNames" : "hidden"}>Nomes Introduzidos Invalidos</span>
@@ -141,9 +141,7 @@ export const DisplayName = (props) => {
     return (
         <div className={"player " + props.token} style={props.turn ? { opacity: 1 } : { opacity: 0.4 }}>
             <h2>{props.playerName}</h2>
-            {props.gameMode === 2 && (
-                <Clock turn={props.turn} gameOver={props.gameOver} handleGameEnd={props.handleGameEnd} />
-            )}
+            {props.gameMode === 2 && <Clock turn={props.turn} gameOver={props.gameOver} handleGameOver={props.handleGameEnd} />}
         </div>
     );
 };

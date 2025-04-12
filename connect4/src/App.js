@@ -10,7 +10,7 @@ function App() {
   const [gameStarted, setGameStarted] = useState(null);
   const [turn, setTurn] = useState(true);
   const [gameOver, setGameOver] = useState(false);
-  const [gameWon, setGameWon] = useState(false);
+  const [winner, setWinner] = useState(null);
   const [modalOpen, setModalOpen] = useState(false);
   const [boardState, setBoardState] = useState({
     nLines: 7,
@@ -35,22 +35,104 @@ function App() {
     setGameOver(false);
   }, [boardState]);
 
-  const checkWin = () => {
-
-  };
+  function checkWin(board, nLines, nColumns) {
+    const directions = [
+      { dx: 0, dy: 1 },   // Horizontal
+      { dx: 1, dy: 0 },   // Vertical 
+      { dx: 1, dy: 1 },   // Diagonal 
+      { dx: 1, dy: -1 }   // Diagonal 
+    ];
+  
+    for (let x = 0; x < nLines; x++) {
+      for (let y = 0; y < nColumns; y++) {
+        const cell = board[x][y];
+        if (!cell.clicked || !cell.value) continue;
+  
+        for (let { dx, dy } of directions) {
+          let count = 1;
+  
+          for (let step = 1; step < 4; step++) {
+            const nx = x + dx * step;
+            const ny = y + dy * step;
+  
+            if (
+              nx < 0 || nx >= nLines ||
+              ny < 0 || ny >= nColumns
+            ) break;
+  
+            const nextCell = board[nx][ny];
+            if (nextCell.value === cell.value) {
+              count++;
+            } else {
+              break;
+            }
+          }
+  
+          if (count === 4) {
+            return cell.value;
+          }
+        }
+      }
+    }
+  
+    return null; // Sem vencedor
+  }  
 
   useEffect(() => {
-    checkWin();
+
+    const result = checkWin(board, boardState.nLines, boardState.nColumns);
+
+    if (result) {
+      setWinner(result==="X" ? playerOneName : playerTwoName)
+      handleGameEnd(true);
+    }
+    if (!result && board.flat().every(cell => cell.clicked)) {
+      setEmpate(true);
+      setGameOver(true);
+      setModalOpen(true);
+      console.log("Empate");
+      
+    }
   }, [board]);
 
   const handleCellClick = (x, y) => {
+    if (gameOver || board[x][y].clicked) return;
 
+    if (!gameStarted) {
+      setGameStarted(true);
+    }
+  
+    setBoard(prevBoard => {
+      const updatedBoard = prevBoard.map(row => row.map(cell => ({ ...cell }))); // copia profunda
+      let targetRow = null;
+  
+      for (let i = boardState.nLines - 1; i >= 0; i--) {
+        if (!updatedBoard[i][y].clicked) {
+          targetRow = i;
+          break;
+        }
+      }
+  
+      if (targetRow === null) return updatedBoard; // coluna cheia
+  
+      updatedBoard[targetRow][y].clicked = true;
+      updatedBoard[targetRow][y].value = turn ? "X" : "O";
+  
+      return updatedBoard;
+    });
+  
+    // Alternar jogador
+    setTurn(prev => !prev);
   };
 
   const resetBoard = () => {
-    setGameStarted(false)
-    setGameOver(false)
-    setBoard(createInitialBoard(boardState))
+    setBoard(createInitialBoard(boardState));
+    setGameStarted(false);
+    setGameOver(false);
+    setTurn(true);
+    setWinner(null);
+    setEmpate(false);
+    setModalOpen(false);
   }
 
   const handleGameMode = (value) => {
@@ -60,9 +142,8 @@ function App() {
     setGameStarted(value);
   };
 
-  const handleGameEnd = (won) => {
+  const handleGameEnd = () => {
     setGameOver(true);
-    setGameWon(won);
     setModalOpen(true);
   };
 
@@ -86,18 +167,19 @@ function App() {
       />
       {gameStarted && (
         <>
-          {gameMode === 2 ? (
+          {gameMode === 2 ? (<>
+            <GameOver isOpen={modalOpen} onClose={() => setModalOpen(false)} message={winner===playerOneName ? playerOneName+' GANHOU!' : playerTwoName+' GANHOU!'} isWin={winner} />
             <RandomizeFirstPlayer playerOneName={playerOneName} setPlayerOneName={setPlayerOneName}
-              playerTwoName={playerTwoName} setPlayerTwoName={setPlayerTwoName} />
+              playerTwoName={playerTwoName} setPlayerTwoName={setPlayerTwoName} /></>
           ) : (
             //<Bot turn={turn} lastMove={lastMove} boardWin={boardWin} boxClick={boxClick} boards={boards} gameOver={gameOver} />
-            <div></div>
+            <GameOver isOpen={modalOpen} onClose={() => setModalOpen(false)} message={winner===playerOneName ? 'YOU WIN!' : 'YOU LOST!'} isWin={winner===playerOneName} />
           )}
           <DisplayName playerName={playerOneName} token={"X"} turn={turn} gameOver={gameOver} handleGameEnd={handleGameEnd} gameMode={gameMode} />
           <DisplayName playerName={playerTwoName} token={"O"} turn={!turn} gameOver={gameOver} handleGameEnd={handleGameEnd} gameMode={gameMode} />
           <GameOver nome={turn ? playerTwoName : playerOneName} jogador={turn ? 'O' : 'X'} display={gameOver} resetBoard={resetBoard} empate={empate} />
 
-          <Board boardState={boardState} board={board} handleCellClick={handleCellClick} gameOver={gameOver} gameWon={gameWon} />
+          <Board boardState={boardState} board={board} handleCellClick={handleCellClick} gameOver={gameOver} />
           <Reset resetBoard={resetBoard} />
         </>
       )}

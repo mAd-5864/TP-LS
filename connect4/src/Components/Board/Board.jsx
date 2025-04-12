@@ -21,9 +21,8 @@ export const Board = ({ boardState, handleCellClick, board, gameOver, gameWon })
                     />
                 );
             }
-            let rowClass = i % 2 === 0 ? " even " : " odd ";
             arrayBoard.push(
-                <div key={i} className={"linha" + rowClass}>
+                <div key={i} className={"linha"}>
                     {row}
                 </div>
             );

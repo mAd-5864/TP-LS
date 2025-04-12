@@ -1,7 +1,7 @@
 .cell {
     background-color: #ddd;
     box-shadow:inset 0 0 20px #aaa;
-    border: #ddd 0.1px solid;
+    border: #aaa 1px solid;
     width: 6rem;
     height: 6rem;
     border-radius: 50%;
@@ -17,4 +17,14 @@
 .clicked {
     background-color: #ddd;
     box-shadow:inset 0 0 30px #fff;
+}
+
+.cell.X {
+    background-color: #3700ff;
+    box-shadow:inset 0px 0 30px #aaaaaa9f;
+}
+
+.cell.O {
+    background-color: #ff0000;
+    box-shadow:inset 0px 0 30px #aaaaaa9f;
 }

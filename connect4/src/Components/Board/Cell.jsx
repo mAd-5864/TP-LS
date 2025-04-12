@@ -4,8 +4,8 @@ import "./Cell.css";
 export const Cell = (cell) => {
     const handleClick = () => {
         if (!cell.cellState.clicked && !cell.gameOver) {
+            cell.handleCellClick(cell.x, cell.y);
         }
-        cell.handleCellClick(cell.x, cell.y);
     };
 
     useEffect(() => {
@@ -15,12 +15,9 @@ export const Cell = (cell) => {
     }, [cell.cellState.clicked]);
 
     const clicked = cell.cellState.clicked ? " clicked " : "";
-    let displayValue;
-    let cellStyle;
+    let cellStyle = cell.cellState.value;
 
     return (
-        <button className={`cell ${cellStyle}`} onClick={handleClick}>
-            {displayValue}
-        </button>
+        <button className={`cell ${cellStyle}`} onClick={handleClick}></button>
     );
 };
