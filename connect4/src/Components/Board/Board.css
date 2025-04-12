@@ -1,0 +1,13 @@
+.board {
+    display: flex;
+    flex-direction: column;
+    width: min-content;
+    place-items: center;
+    margin: 0.5rem auto;
+    background-color: #eeeeee9d;
+    border-radius: 5%;
+}
+
+.linha{
+    display: flex;
+}
