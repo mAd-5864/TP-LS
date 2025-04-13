@@ -141,7 +141,7 @@ export const DisplayName = (props) => {
     return (
         <div className={"player " + props.token} style={props.turn ? { opacity: 1 } : { opacity: 0.4 }}>
             <h2>{props.playerName}</h2>
-            {props.gameMode === 2 && <Clock turn={props.turn} gameOver={props.gameOver} handleGameOver={props.handleGameEnd} />}
+            {props.gameMode === 2 && <Clock turn={props.turn} gameOver={props.gameOver} changeTurn={props.changeTurn} />}
         </div>
     );
 };

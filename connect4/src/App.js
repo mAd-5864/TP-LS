@@ -175,8 +175,8 @@ function App() {
             //<Bot turn={turn} lastMove={lastMove} boardWin={boardWin} boxClick={boxClick} boards={boards} gameOver={gameOver} />
             <GameOver isOpen={modalOpen} onClose={() => setModalOpen(false)} message={winner===playerOneName ? 'YOU WIN!' : 'YOU LOST!'} isWin={winner===playerOneName} />
           )}
-          <DisplayName playerName={playerOneName} token={"X"} turn={turn} gameOver={gameOver} handleGameEnd={handleGameEnd} gameMode={gameMode} />
-          <DisplayName playerName={playerTwoName} token={"O"} turn={!turn} gameOver={gameOver} handleGameEnd={handleGameEnd} gameMode={gameMode} />
+          <DisplayName playerName={playerOneName} token={"X"} turn={turn} gameOver={gameOver} changeTurn={() => setTurn(prev => !prev)} gameMode={gameMode} />
+          <DisplayName playerName={playerTwoName} token={"O"} turn={!turn} gameOver={gameOver} changeTurn={() => setTurn(prev => !prev)} gameMode={gameMode} />
           <GameOver nome={turn ? playerTwoName : playerOneName} jogador={turn ? 'O' : 'X'} display={gameOver} resetBoard={resetBoard} empate={empate} />
 
           <Board boardState={boardState} board={board} handleCellClick={handleCellClick} gameOver={gameOver} />

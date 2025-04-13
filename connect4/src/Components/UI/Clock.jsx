@@ -1,26 +1,24 @@
 import React, { useState, useEffect } from "react";
 
-export const Clock = ({ turn, gameOver, handleGameOver }) => {
-    const [timer, setTimer] = useState(300);
+export const Clock = ({ turn, gameOver, changeTurn }) => {
+    const [timer, setTimer] = useState(10);
 
     useEffect(() => {
-        let interval = null;
+        if (!turn || gameOver) return;
 
-        if (turn) {
-            interval = setInterval(() => {
-                setTimer((prevTimer) => prevTimer - 1);
-            }, 1000);
-        }
-
-        if (!timer) handleGameOver(true);
-
-        if (gameOver || !turn) clearInterval(interval);
+        const interval = setInterval(() => {
+          setTimer((prev) => prev - 1);
+        }, 1000);
 
         return () => clearInterval(interval);
-    }, [turn, timer, gameOver, handleGameOver]);
+    }, [turn]);
 
-    const minutes = Math.floor(timer / 60);
-    const seconds = timer % 60;
+    useEffect(() => {
+        if (timer <= 0 && turn && !gameOver) {
+          changeTurn();
+          setTimer(10);
+        }
+      }, [timer, turn, gameOver, changeTurn]);
 
-    return <h2>{minutes ? `${minutes}m:${seconds}s` : seconds + "s"}</h2>;
+    return <h2>{ timer + "s"}</h2>;
 };
