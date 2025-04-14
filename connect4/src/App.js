@@ -95,8 +95,8 @@ function App() {
     }
   }, [board]);
 
-  const handleCellClick = (x, y) => {
-    if (gameOver || board[x][y].clicked) return;
+  const handleCellClick = (y) => {
+    if (gameOver) return;
 
     if (!gameStarted) {
       setGameStarted(true);
@@ -179,7 +179,7 @@ function App() {
           <DisplayName playerName={playerTwoName} token={"O"} turn={!turn} gameOver={gameOver} changeTurn={() => setTurn(prev => !prev)} gameMode={gameMode} />
           <GameOver nome={turn ? playerTwoName : playerOneName} jogador={turn ? 'O' : 'X'} display={gameOver} resetBoard={resetBoard} empate={empate} />
 
-          <Board boardState={boardState} board={board} handleCellClick={handleCellClick} gameOver={gameOver} />
+          <Board boardState={boardState} board={board} handleCellClick={handleCellClick} gameOver={gameOver} turn={turn} />
           <Reset resetBoard={resetBoard} />
         </>
       )}

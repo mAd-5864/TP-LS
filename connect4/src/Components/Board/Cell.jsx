@@ -1,23 +1,12 @@
-import React, { useEffect } from "react";
+import React from "react";
 import "./Cell.css";
 
-export const Cell = (cell) => {
-    const handleClick = () => {
-        if (!cell.cellState.clicked && !cell.gameOver) {
-            cell.handleCellClick(cell.x, cell.y);
-        }
-    };
+export const Cell = ({ cellState }) => {
+    const cellClasses = [
+        "cell",
+        cellState.value || "",
+        cellState.falling ? "falling" : ""
+    ].join(" ");
 
-    useEffect(() => {
-        if (cell.cellState.clicked) {
-            handleClick();
-        }
-    }, [cell.cellState.clicked]);
-
-    const clicked = cell.cellState.clicked ? " clicked " : "";
-    let cellStyle = cell.cellState.value;
-
-    return (
-        <button className={`cell ${cellStyle}`} onClick={handleClick}></button>
-    );
+    return <button className={cellClasses} />;
 };
