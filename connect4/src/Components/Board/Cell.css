@@ -26,3 +26,15 @@
     background-color: #ff0000;
     box-shadow: inset 0px 0 30px #aaaaaa9f;
 }
+
+.cell.is-winner {
+    animation: blink 1s ease-in-out;
+    animation-iteration-count: 10;
+  }
+  
+  @keyframes blink {
+    0%   { opacity: 1; }
+    50%  { opacity: 0.4; }
+    100% { opacity: 1; }
+}
+  
