@@ -4,14 +4,20 @@ export const Clock = ({ turn, gameOver, changeTurn }) => {
     const [timer, setTimer] = useState(10);
 
     useEffect(() => {
-        if (!turn || gameOver) return;
+        if (!turn || gameOver) {
+            setTimer(10);
+            return;
+        }
+        let interval;
 
-        const interval = setInterval(() => {
-          setTimer((prev) => prev - 1);
-        }, 1000);
+        if (turn && !gameOver) {
+            interval = setInterval(() => {
+                setTimer((prev) => prev - 1);
+            }, 1000);
+        }
 
         return () => clearInterval(interval);
-    }, [turn]);
+    }, [turn, gameOver]);
 
     useEffect(() => {
         if (timer <= 0 && turn && !gameOver) {
