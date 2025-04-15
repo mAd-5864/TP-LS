@@ -105,17 +105,10 @@ function App() {
 
     setBoard(prevBoard => {
       const updatedBoard = prevBoard.map(row => row.map(cell => ({ ...cell }))); // copia profunda
-      let targetRow = null;
 
-      for (let i = boardState.nLines - 1; i >= 0; i--) {
-        if (!updatedBoard[i][y].clicked) {
-          targetRow = i;
-          break;
-        }
-      }
-
-      if (targetRow === null) return updatedBoard; // coluna cheia
-
+      const targetRow = updatedBoard.findLastIndex(row => !row[y].clicked);
+      if (targetRow === -1) return updatedBoard; // coluna cheia
+      
       updatedBoard[targetRow][y].clicked = true;
       updatedBoard[targetRow][y].value = turn ? "X" : "O";
 
