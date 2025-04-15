@@ -41,7 +41,7 @@ export const Board = ({ boardState, handleCellClick, board, gameOver, gameWon, t
         <div className="preview-row">
             {Array.from({ length: boardState.nColumns }, (_, j) => (
                 <div key={`preview-${j}`} className="preview-cell">
-                    {hoveredColumn === j && <div className={`peca-flutuante ${turn ? "X" : "O"}`} />}
+                    {!gameOver && hoveredColumn === j && <div className={`peca-flutuante ${turn ? "X" : "O"}`} />}
                 </div>
             ))}
         </div>
