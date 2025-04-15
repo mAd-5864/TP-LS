@@ -21,28 +21,22 @@ export const Bot = ({ boardState, handleCellClick, board, gameOver, turn, checkW
     };
 
     const BotSmart = () => {
-        console.log(availableCols);
-        
         const opponent = "X";
         const bot = "O";
 
         // 1o tenta ganhar se possivel
         for (const col of availableCols) {
             if (simulateMove(board, col, bot)) {
-                console.log("ganhei aqui: " + col);
                 return col;
             }
-            console.log("passou ganhar result: "+simulateMove(board, col, bot));
             
         }
         
         // 2o tenta bloquear o jogador
         for (const col of availableCols) {
             if (simulateMove(board, col, opponent)) {
-                console.log("block aqui: " + col);
                 return col;
             }
-            console.log("passou bloquear result: "+simulateMove(board, col, opponent));
         }
 
         // 3o caso nenhuma das codicoes se verifique joga aleatorio
