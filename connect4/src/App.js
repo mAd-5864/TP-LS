@@ -3,6 +3,7 @@ import './App.css';
 import { Board } from './Components/Board/Board';
 import { Reset } from './Components/UI/Reset';
 import { Header } from './Components/UI/Header';
+import Bot from './Components/Bot';
 import Menu, { RandomizeFirstPlayer, DisplayName } from './Components/UI/Menu';
 import GameOver from './Components/UI/GameOver';
 
@@ -171,15 +172,15 @@ function App() {
             <GameOver isOpen={modalOpen} onClose={() => setModalOpen(false)} message={winner === playerOneName ? playerOneName + ' GANHOU!' : playerTwoName + ' GANHOU!'} isWin={winner} />
             <RandomizeFirstPlayer playerOneName={playerOneName} setPlayerOneName={setPlayerOneName}
               playerTwoName={playerTwoName} setPlayerTwoName={setPlayerTwoName} /></>
-          ) : (
-            //<Bot turn={turn} lastMove={lastMove} boardWin={boardWin} boxClick={boxClick} boards={boards} gameOver={gameOver} />
-            <GameOver isOpen={modalOpen} onClose={() => setModalOpen(false)} message={winner === playerOneName ? 'YOU WIN!' : 'YOU LOST!'} isWin={winner === playerOneName} />
+          ) : (<>
+            <Bot turn={turn} boardState={boardState} board={board} handleCellClick={handleCellClick} gameOver={gameOver} />
+            <GameOver isOpen={modalOpen} onClose={() => setModalOpen(false)} message={winner === playerOneName ? 'YOU WIN!' : 'YOU LOST!'} isWin={winner === playerOneName} /></>
           )}
           <DisplayName playerName={playerOneName} token={"X"} turn={turn} gameOver={gameOver} changeTurn={() => setTurn(prev => !prev)} gameMode={gameMode} />
           <DisplayName playerName={playerTwoName} token={"O"} turn={!turn} gameOver={gameOver} changeTurn={() => setTurn(prev => !prev)} gameMode={gameMode} />
           <GameOver nome={turn ? playerTwoName : playerOneName} jogador={turn ? 'O' : 'X'} display={gameOver} resetBoard={resetBoard} empate={empate} />
 
-          <Board boardState={boardState} board={board} handleCellClick={handleCellClick} gameOver={gameOver} turn={turn} />
+          <Board boardState={boardState} board={board} handleCellClick={handleCellClick} gameOver={gameOver} turn={turn} gameMode={gameMode} />
           <Reset resetBoard={resetBoard} />
         </>
       )}

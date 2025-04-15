@@ -2,12 +2,16 @@ import React, { useState } from "react";
 import { Cell } from "./Cell";
 import "./Board.css";
 
-export const Board = ({ boardState, handleCellClick, board, gameOver, gameWon, turn }) => {
+export const Board = ({ boardState, handleCellClick, board, gameOver, turn, gameMode }) => {
     const [hoveredColumn, setHoveredColumn] = useState(null);
 
     const handleColumnClick = (col) => {
+        if (gameMode===1 && !turn) return;
+        if (board[0][col].clicked) return;
+
         if (!gameOver) {
             handleCellClick(col);
+            setHoveredColumn(null);
         }
     };
 
@@ -19,7 +23,7 @@ export const Board = ({ boardState, handleCellClick, board, gameOver, gameWon, t
 
             for (let i = 0; i < boardState.nLines; i++) {
                 column.push(
-                    <Cell key={ind++} x={i} y={j} handleCellClick={handleCellClick} cellState={board[i][j]} gameOver={gameOver} gameWon={gameWon} />
+                    <Cell key={ind++} x={i} y={j} cellState={board[i][j]}/>
                 );
             }
 
@@ -27,7 +31,7 @@ export const Board = ({ boardState, handleCellClick, board, gameOver, gameWon, t
                 <div
                     key={j}
                     className="coluna"
-                    onMouseEnter={() => setHoveredColumn(j)}
+                    onMouseEnter={() => setHoveredColumn(!(gameMode===1 && !turn) ? j : null)}
                     onMouseLeave={() => setHoveredColumn(null)}
                     onClick={() => handleColumnClick(j)}
                 >
