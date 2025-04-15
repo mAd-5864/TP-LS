@@ -173,7 +173,7 @@ function App() {
             <RandomizeFirstPlayer playerOneName={playerOneName} setPlayerOneName={setPlayerOneName}
               playerTwoName={playerTwoName} setPlayerTwoName={setPlayerTwoName} /></>
           ) : (<>
-            <Bot turn={turn} boardState={boardState} board={board} handleCellClick={handleCellClick} gameOver={gameOver} />
+            <Bot turn={turn} boardState={boardState} board={board} handleCellClick={handleCellClick} gameOver={gameOver} checkWin={checkWin} />
             <GameOver isOpen={modalOpen} onClose={() => setModalOpen(false)} message={winner === playerOneName ? 'YOU WIN!' : 'YOU LOST!'} isWin={winner === playerOneName} /></>
           )}
           <DisplayName playerName={playerOneName} token={"X"} turn={turn} gameOver={gameOver} changeTurn={() => setTurn(prev => !prev)} gameMode={gameMode} />
