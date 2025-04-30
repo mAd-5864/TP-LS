@@ -14,7 +14,7 @@ function App() {
   const [winner, setWinner] = useState(null);
   const [modalOpen, setModalOpen] = useState(false);
   const [boardState, setBoardState] = useState({
-    nLines: 7,
+    nLines: 6,
     nColumns: 7
   });
   const [gameMode, setGameMode] = useState(null);
