@@ -1,0 +1,50 @@
+.board-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.board {
+    display: flex;
+    width: min-content;
+    place-items: center;
+    margin: 0.5rem auto;
+    background-color: #eeeeee9d;
+    border-radius: 5%;
+}
+
+.coluna {
+    display: flex;
+    flex-direction: column;
+}
+
+.preview-row {
+    display: flex;
+    gap: 10px;
+}
+
+.preview-cell {
+    width: 6rem;
+    height: 6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.peca-flutuante {
+    width: 6rem;
+    height: 6rem;
+    border-radius: 50%;
+    background-color: #888; /* ou vermelho/amarelo etc. */
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease;
+}
+.peca-flutuante.X {
+    background-color: #3700ff;
+    box-shadow: inset 0px 0 30px #aaaaaa9f;
+}
+
+.peca-flutuante.O {
+    background-color: #ff0000;
+    box-shadow: inset 0px 0 30px #aaaaaa9f;
+}

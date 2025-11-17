@@ -1,0 +1,11 @@
+.reset-btn {
+    border-radius: 15px;
+    background-color: #fff;
+    font-size: 1.5rem;
+    padding: 5px 10px;
+    margin: 10px auto;
+    display: block;
+    align-self: flex-end;
+    border: none;
+    color: #636363;
+}
